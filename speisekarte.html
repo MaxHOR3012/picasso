@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speisekarte – Pizzeria Picasso Herborn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #111110;
+      --white: #fafaf8;
+      --warm: #c8a97e;
+      --warm-light: #f0e8da;
+      --gray: #6b6b67;
+      --gray-light: #e8e8e4;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--black); color: var(--white); font-weight: 300; line-height: 1.6; }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 4rem;
+      background: rgba(17,17,16,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; letter-spacing: 0.12em; color: var(--white); text-decoration: none; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; color: rgba(255,255,255,0.55); transition: color 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--warm); }
+    .nav-back { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.7); padding: 0.55rem 1.4rem; transition: all 0.3s; }
+    .nav-back:hover { border-color: var(--warm); color: var(--warm); }
+
+    /* HEADER */
+    .menu-hero {
+      padding: 5rem 4rem 3rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .section-label { font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--warm); margin-bottom: 1rem; }
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 300; line-height: 1.1; }
+    .page-title em { font-style: italic; color: var(--warm); }
+
+    /* TABS */
+    .menu-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 4rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .menu-tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      padding: 1rem 0;
+      margin-right: 2.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tab.active { color: var(--warm); border-bottom-color: var(--warm); }
+    .tab:hover { color: rgba(255,255,255,0.8); }
+
+    /* PANELS */
+    .menu-panel { display: none; padding: 4rem; max-width: 1200px; margin: 0 auto; }
+    .menu-panel.active { display: block; }
+    .panel-note { color: rgba(255,255,255,0.4); font-size: 0.82rem; margin-bottom: 2.5rem; letter-spacing: 0.05em; line-height: 1.6; border-left: 2px solid var(--warm); padding-left: 1rem; }
+
+    /* GRID */
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.6rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .menu-item:nth-child(odd) { padding-right: 3rem; }
+    .menu-item:nth-child(even) { padding-left: 3rem; border-left: 1px solid rgba(255,255,255,0.07); }
+    .item-info h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 400; margin-bottom: 0.3rem; }
+    .item-info p { font-size: 0.78rem; color: rgba(255,255,255,0.4); line-height: 1.5; }
+    .item-price { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--warm); white-space: nowrap; flex-shrink: 0; }
+
+    /* FOOTER */
+    footer {
+      background: rgba(255,255,255,0.03);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.3);
+      padding: 2.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      margin-top: 2rem;
+    }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: rgba(255,255,255,0.5); }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--warm); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { display: none; }
+      .menu-hero { padding: 3rem 1.5rem 2rem; }
+      .menu-tabs { padding: 0 1.5rem; }
+      .tab { margin-right: 1.5rem; font-size: 0.68rem; }
+      .menu-panel { padding: 2.5rem 1.5rem; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-item:nth-child(odd) { padding-right: 0; }
+      .menu-item:nth-child(even) { padding-left: 0; border-left: none; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Picasso</a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">Über uns</a></li>
+      <li><a href="speisekarte.html" class="active">Speisekarte</a></li>
+      <li><a href="index.html#atmosphere">Atmosphäre</a></li>
+      <li><a href="index.html#contact">Kontakt</a></li>
+    </ul>
+    <a href="index.html" class="nav-back">← Zurück</a>
+  </nav>
+
+  <div class="menu-hero">
+    <p class="section-label">La nostra cucina</p>
+    <h1 class="page-title">Unsere <em>Speisekarte</em></h1>
+  </div>
+
+  <div class="menu-tabs">
+    <div class="tab active" data-tab="vorspeisen">Vorspeisen</div>
+    <div class="tab" data-tab="salate">Salate</div>
+    <div class="tab" data-tab="pizza">Pizza</div>
+    <div class="tab" data-tab="pasta">Pasta</div>
+    <div class="tab" data-tab="fleisch">Fleisch &amp; Fisch</div>
+    <div class="tab" data-tab="nachtisch">Nachtisch</div>
+    <div class="tab" data-tab="sonstiges">Sonstiges</div>
+  </div>
+
+  <!-- Vorspeisen -->
+  <div class="menu-panel active" data-panel="vorspeisen">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-info"><h4>Mozzarella Alla Caprese</h4><p>Mozzarella mit Tomatenscheiben, frischem Basilikum und Olivenöl extra vergine</p></div><div class="item-price">8,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Gamberetti Al Forno</h4><p>Garnelen mit Cocktail-Tomaten, roten Zwiebeln, Knoblauch, frische Kräuter in Olivenöl überbacken</p></div><div class="item-price">13,50 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Funghi-Pecorino</h4><p>Gefüllte Champignons mit Schafskäse, frischen Kräutern in einer leichten Tomatensoße überbacken</p></div><div class="item-price">10,50 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Bruschette</h4><p>Mit Tomaten, Olivenöl extra vergine, frischen Kräutern und Knoblauch</p></div><div class="item-price">6,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Mozzarella In Carrozza</h4><p>Mozzarella in Scheiben, paniert und frittiert mit Birne und Preiselbeeren</p></div><div class="item-price">9,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pecorino Gratinato</h4><p>Gebackener Schafskäse mit Cherry-Tomaten, Oliven und Zwiebeln</p></div><div class="item-price">9,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Insalata Di Mare</h4><p>Meeresfrüchte-Salat mit Zitrone, Knoblauch, Olivenöl extra vergine und frischen Kräutern</p></div><div class="item-price">12,50 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Zuppa Di Pomodoro</h4><p>Tomatensuppe mit Sahne und frischem Basilikum</p></div><div class="item-price">6,00 €</div></div>
+    </div>
+  </div>
+
+  <!-- Salate -->
+  <div class="menu-panel" data-panel="salate">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-info"><h4>Beilagensalat</h4><p>Gemischter Salat mit Tomaten und Gurken</p></div><div class="item-price">4,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Insalata Pollo E Melone</h4><p>Gemischter Salat mit Hähnchenbruststreifen, Mais, Champignons, Schafskäse und Melone mit Hausdressing</p></div><div class="item-price">12,50 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Insalata Rucola</h4><p>Rucolasalat mit Cherry-Tomaten, Grana Padano Käse und Essig-Öl</p></div><div class="item-price">8,50 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Insalata Mista</h4><p>Gemischter Salat mit Tomaten und Gurken</p></div><div class="item-price">6,50 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Insalata Di Pesce</h4><p>Gemischter Salat mit Lachs, Garnelen, Knoblauch und Cocktailtomaten in Honig-Senf-Soße</p></div><div class="item-price">14,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Insalata Chef</h4><p>Gemischter Salat mit Hähnchenbrustfilet, roten Zwiebeln, gebratenen Champignons, Mozzarella und Hausdressing</p></div><div class="item-price">13,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Insalata Italia</h4><p>Gemischter Salat mit Käse, Vorderschinken und Ei</p></div><div class="item-price">9,50 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Insalata Capricciosa</h4><p>Gemischter Salat mit Käse, Vorderschinken, Thunfisch und Artischocken</p></div><div class="item-price">11,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Insalata Picasso</h4><p>Gemischter Salat mit Rinderfiletstreifen, frischen Champignons, Essig-Öl</p></div><div class="item-price">13,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Insalata Pecorino</h4><p>Gemischter Salat mit Schafskäse, Oliven, Zwiebeln, Peperoni, Essig-Öl</p></div><div class="item-price">10,50 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Salat Soße Extra</h4><p>Hausdressing als Beilage</p></div><div class="item-price">2,00 €</div></div>
+    </div>
+  </div>
+
+  <!-- Pizza -->
+  <div class="menu-panel" data-panel="pizza">
+    <p class="panel-note">Alle Pizzen erhältlich in Normal und Groß · Preise auf Anfrage</p>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-info"><h4>Pizza Margherita</h4><p>Tomatensoße, Käse</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza Prosciutto</h4><p>Tomatensoße, Käse, Vorderschinken</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza Salami</h4><p>Tomatensoße, Käse, Salami</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza Funghi</h4><p>Tomatensoße, Käse, frische Champignons</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza Primavera</h4><p>Frische Tomaten, Käse, Mozzarella, Parmaschinken, Rucola, Grana Padano</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza 4 Stagioni</h4><p>Tomatensoße, Käse, Vorderschinken, Champignons, Salami, Paprika</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza Caprese</h4><p>Frische Tomaten, Mozzarella, Basilikum</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza Veneto</h4><p>Tomatensoße, Käse, Vorderschinken, Salami, Peperoniwurst</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza Diavolo</h4><p>Tomatensoße, Käse, Peperoni, Paprika, Peperoniwurst (pikant)</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza Capriccio</h4><p>Tomatensoße, Käse, Vorderschinken, Peperoniwurst, Champignons, Artischocken, Zwiebeln</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza Gamberetti</h4><p>Tomatensoße, Käse, Garnelen, Knoblauch</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza Tonno Cipolla</h4><p>Tomatensoße, Käse, Thunfisch, Zwiebeln</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza Vegetariana</h4><p>Tomatensoße, Mozzarella, frisches Gemüse</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza Spinaci</h4><p>Tomatensoße, Käse, Spinat, Knoblauch, Mozzarella</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza Frutti Di Mare</h4><p>Tomatensoße, Käse, Meeresfrüchte, Knoblauch</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza Con Salmone</h4><p>Tomatensoße, Käse, Wildlachs, Zwiebeln, Knoblauch</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza Picasso</h4><p>Tomatensoße, Mozzarella, Rucola, Bresaola Schinken, Balsamico</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza Hawaii</h4><p>Tomatensoße, Käse, Ananas, Vorderschinken</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza Calzone</h4><p>Pizzatasche mit Vorderschinken, Peperoniwurst, Champignons, Mozzarella, Zwiebeln</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizza Rimini</h4><p>Tomatensoße, Käse, Vorderschinken, Salami, Spinat, Mozzarella, Knoblauch</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Focaccia</h4><p>Pizzabrot</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pizzablech für Ihre Party</h4><p>40 × 60 cm für 4 Personen, belegt mit Tomatensoße und Käse</p></div></div>
+    </div>
+  </div>
+
+  <!-- Pasta -->
+  <div class="menu-panel" data-panel="pasta">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-info"><h4>Spaghetti Pomodoro</h4><p>Mit Tomatensoße und frischem Basilikum</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Spaghetti Bolognese</h4><p>Mit Hackfleischsoße</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Spaghetti Carbonara</h4><p>Mit Vorderschinken, Sahne, Käse, schwarzem Pfeffer und Ei</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Spaghetti Frutti Di Mare</h4><p>Mit Meeresfrüchten, Knoblauch und frischer Tomatensoße</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Spaghetto Gambero Rosso</h4><p>Mit Garnelen, Knoblauch, frischen Tomaten, Rucola, Grana Padano</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Penne Bella Donna</h4><p>Mit Hähnchenbrustfilet, Champignons, Brokkoli in Sahnesoße</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Spaghetti Aglio Olio e Peperoncino</h4><p>Mit Olivenöl, frischen Kräutern, Knoblauch – scharf</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Tagliatelle Salmone</h4><p>Mit Wildlachs, Tomatensahnesoße, Rucola, Grana Padano</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Spaghetti Picasso</h4><p>Mit Filetspitzen, Champignons und Sahnesoße</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Penne All'Arrabbiata</h4><p>Mit Speck, Knoblauch, Tomatensoße, scharfen Peperonis</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Tortellini Panna</h4><p>Gefüllte Nudeltaschen mit Vorderschinken, Sahnesoße</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Tagliatelle Verde e Rosa</h4><p>Mit sizilianischem Pesto, frischen Kräutern, Rucola, Grana Padano</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Gnocchi Sorrento</h4><p>Kartoffelklößchen mit Tomatensoße, Mozzarella, Basilikum</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Gnocchi Spinaci</h4><p>Kartoffelklößchen mit Sahnesoße, Spinat, Vorderschinken</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Lasagne Al Forno</h4><p>Lasagne nach Art des Hauses – überbacken</p></div></div>
+    </div>
+  </div>
+
+  <!-- Fleisch & Fisch -->
+  <div class="menu-panel" data-panel="fleisch">
+    <p class="panel-note">Alle Fleischgerichte werden mit Salat und Pommes serviert · Alle Fischgerichte werden mit Butterreis und Salat serviert</p>
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-info"><h4>Cotoletta Alla Milanese</h4><p>Schnitzel Wiener Art</p></div><div class="item-price">13,50 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Cotoletta Ai Funghi</h4><p>Schnitzel mit frischer Champignon-Rahmsoße</p></div><div class="item-price">15,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Cotoletta Alla Zingara</h4><p>Schnitzel mit Paprika, Zwiebeln, frischen Champignons und Tomatensoße</p></div><div class="item-price">15,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Cotoletta Con Cipolle</h4><p>Schnitzel mit Zwiebeln und Rahmsoße</p></div><div class="item-price">15,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Cotoletta Alla Bolognese</h4><p>Schnitzel mit Bolognesesoße, Vorderschinken und Käse überbacken</p></div><div class="item-price">15,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Saltimbocca Alla Romana</h4><p>Schweinemedaillons mit Parmaschinken, Salbei und Weißweinsoße</p></div><div class="item-price">18,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Scaloppine Ai Funghi</h4><p>Schweinemedaillons mit frischen Champignons und Sahnesoße</p></div><div class="item-price">17,50 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Filetto Di Maiale Alla Napoli</h4><p>Schweinefilet mit frischen Tomaten, Basilikum und Mozzarella überbacken</p></div><div class="item-price">18,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Filetto Di Maiale Al Pepe Verde</h4><p>Schweinefilet mit grüner Pfeffer-Sahnesoße</p></div><div class="item-price">18,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Filetto Di Maiale Alla Cacciatora</h4><p>Schweinefilet mit frischen Champignons, Zwiebeln, Speck und Sahne</p></div><div class="item-price">18,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Petto Di Pollo Alla Griglia</h4><p>Gegrilltes Hähnchenbrustfilet mit Kräuterbutter</p></div><div class="item-price">14,50 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Petto Di Pollo Trifolato</h4><p>Gegrilltes Hähnchenbrustfilet mit gebratenen Champignons und Zwiebeln</p></div><div class="item-price">17,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Petto Di Pollo Alla Diavola</h4><p>Gebratenes Hähnchenbrustfilet mit Erbsen, Champignons und scharfer Tomatensoße</p></div><div class="item-price">17,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Calamari Fritti</h4><p>Tintenfisch, frittiert mit Remouladen-Soße</p></div><div class="item-price">15,50 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Salmone Al Senape</h4><p>Lachsfilet in Senfsahnesoße mit frischen Kräutern</p></div><div class="item-price">23,50 €</div></div>
+    </div>
+  </div>
+
+  <!-- Nachtisch -->
+  <div class="menu-panel" data-panel="nachtisch">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-info"><h4>Tiramisù</h4><p>Hausgemachtes Tiramisù</p></div><div class="item-price">7,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pannacotta</h4><p>Cremige Pannacotta</p></div><div class="item-price">7,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Tartufo</h4><p>Italienisches Eis-Dessert</p></div><div class="item-price">7,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Cassata</h4><p>Sizilianisches Eisdessert</p></div><div class="item-price">6,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Pommes, Rösti oder Kroketten</h4><p>Beilage nach Wahl</p></div><div class="item-price">5,00 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Getränke</h4><p>Cola, Fanta, Sprite, Light, Zero – 1 Liter inkl. Pfand</p></div></div>
+    </div>
+  </div>
+
+  <!-- Sonstiges -->
+  <div class="menu-panel" data-panel="sonstiges">
+    <div class="menu-grid">
+      <div class="menu-item"><div class="item-info"><h4>Doppelt Sauce</h4></div><div class="item-price">2,50 €</div></div>
+      <div class="menu-item"><div class="item-info"><h4>Rinderleber</h4><p>Nach Art des Hauses mit Bratkartoffeln und Salat</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Tagliatelle Fagotto</h4><p>Frische Nudeln mit Artischocken, roten Zwiebeln, Cherry-Tomaten und Bresaola</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Scialatielli Gaeta</h4><p>Frische Nudeln mit Rinderstreifen, Rucola-Pesto und Parmesan</p></div></div>
+      <div class="menu-item"><div class="item-info"><h4>Bistecca Canderell</h4><p>Schweinesteak gegrillt mit Pfifferlingen, Speck, roten Zwiebeln und frischen Kräutern</p></div></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Picasso</div>
+    <span>© 2026 Pizzeria Picasso Herborn. Alle Rechte vorbehalten.</span>
+    <div class="footer-links">
+      <a href="index.html">Startseite</a>
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutz</a>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.querySelector('[data-panel="' + tab.dataset.tab + '"]').classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
